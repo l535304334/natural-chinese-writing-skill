@@ -46,7 +46,7 @@
 动手前先检查该路径是否已存在；如果已存在就停下来告诉我，不要覆盖。放好后核对 SKILL.md 和 references/ 里的相对链接是否完整，不要修改项目里的其他文件。
 ```
 
-**常见平台 Skill 目录对照**（不确定时让 AI 帮你核对即可）：
+**常见平台 Skill 目录对照**（先核对工具当前版本，不自动安装或覆盖已有技能）：
 
 | 使用范围 | 安装后应看到的入口路径 |
 |---|---|
@@ -54,6 +54,8 @@
 | 通用用户级（Windows） | `%USERPROFILE%\.agents\skills\natural-chinese-writing\SKILL.md` |
 | Claude Code 用户级 | `~/.claude/skills/natural-chinese-writing/SKILL.md` |
 | 仅当前项目 | `<项目根目录>/.agents/skills/natural-chinese-writing/SKILL.md` |
+
+安装说明以 [Agent Skills 规范](https://agentskills.io/specification)、[Codex 官方技能文档](https://developers.openai.com/codex/skills)、[Antigravity 官方技能文档](https://antigravity.google/docs/skills/) 及对应宿主版本为准。Antigravity 也有产品自身的个人目录 `~/.gemini/config/skills/`；不保证其他宿主自动发现路径相同。
 
 如果你更习惯手动用命令行下载：
 
@@ -80,7 +82,7 @@ git clone https://github.com/l535304334/natural-chinese-writing-skill.git ~/.age
 2. 消除具体的 AI 味儿毛病：删掉换题也成立的开场与常识垫场；去掉“进行/实现/赋能”等空壳动词，还原成具体动作和可核对结果；不强凑三件套排比；拆开超长定语；不端水逃避判断；不写无依据拔高和鸡汤结尾。
 3. 保真且最小改动：留住准确的原句，只改真正影响理解、语气或准确度的地方；原句够好直接保留。严守数字、时间、引文、否定、限定词（若、仅、可能、分别、拟）和承诺强度，不编造理由、经历、产品细节、道歉或未授权的约定。
 4. 有样文时学节奏、礼貌层级和边界感，不照抄原词，不把克制书面改热成熟络口语。
-5. 按要求交付：只要意见就按轻重定位问题、不越界给整段改写稿；不鉴定作者身份，不以 AI 检测分数为目标。
+5. 按要求交付：只要意见就按轻重定位问题、不越界给整段改写稿；不鉴定作者身份，不以 AI 检测分数为目标。直接引文、受访者原话、代码、路径及内部标点逐字保留。需要作者独立完成的论文、作业只做论证诊断、可选表达和已有原稿语言反馈，不代写可直接提交的正文，不伪造数据、文献或引文。
 ```
 
 ---
@@ -95,12 +97,13 @@ git clone https://github.com/l535304334/natural-chinese-writing-skill.git ~/.age
 
 ---
 
-## 边界与三条红线
+## 边界与红线
 
 - **不用于**纯数据排序、格式转换、代码编写等非写作任务。
 - **不凭文风鉴定作者身份**。
 - **不以 AI 检测分数或规避检测为优化目标**，也不承诺降低检测率。
 - **不通过故意造错、打乱标点、堆砌口语或生造个人经历来伪装“人味”**。
+- 要求作者独立完成的学术任务不代写，不伪造事实、引用、文献与数据；仅提供诊断、可选表达和原稿语言反馈。直接引文、代码及确需保留的原话逐字保留。
 
 ---
 
@@ -115,11 +118,21 @@ git clone https://github.com/l535304334/natural-chinese-writing-skill.git ~/.age
 | [references/cases.md](references/cases.md) | 保留的学术取舍案例与跨场景独立虚构示例 |
 | [references/validation.md](references/validation.md) | 结构校验、隔离调用演练与修订记录（含未验证项说明） |
 | [prompts/daily-writing-prompt.md](prompts/daily-writing-prompt.md) | 免安装日常写作前置指令完整版 |
+| [tests/test_skill_contract.py](tests/test_skill_contract.py) | 本地结构、便携规则一致性和合成验收例的可重复检查 |
+| [tests/synthetic-evals.json](tests/synthetic-evals.json) | 8道独立虚构压力题、评分锚点、示范与反例，可用来做将来的独立模型演练 |
 | [LICENSE](LICENSE) | MIT 开源协议 |
 
 ## 验证状态
 
 已完成本地结构/编码/相对链接校验与独立只读子代理的三轮隔离调用演练（触发边界、跨场景任务、未见迁移题及回归复测），详情见 [references/validation.md](references/validation.md)。不同平台（Antigravity / Codex / Claude Code 等）的原生自动发现与卡片展示需在对应环境安装后自行实测。
+
+本地复查不需要安装额外包或调用模型：
+
+```shell
+python -B tests/test_skill_contract.py
+```
+
+该脚本验证结构、明确边界和8个原创示范/反例的确定性评分锚点，不证明任何模型实际会按规则写作。真实模型输出须另行独立评分，不能把示范当作实测。
 
 ## 许可
 

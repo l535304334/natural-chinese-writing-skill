@@ -84,3 +84,14 @@
   1. 将完整的 `natural-chinese-writing/` 目录复制到目标平台的项目级（如 `.agents/skills/`）或全局 Skill 目录下；
   2. 新开一个空对话，分别测试一条写作指令（如“把这句润色自然点”）和一条非写作指令（如“把这个 CSV 按第二列排序”），确认是否只在写作任务上自动加载该 Skill；
   3. 实际使用时如发现某平台的元数据字段差异（例如仅读取 `SKILL.md` frontmatter 或额外读取 `agents/openai.yaml`），按平台文档微调元数据即可，正文与 `references/` 无需改动。
+
+
+## 四、2027-01-01 维护回归（本地静态及自造例题）
+
+对照 [Agent Skills 规范](https://agentskills.io/specification)、[Codex 技能文档](https://developers.openai.com/codex/skills)、[OpenAI 官方技能评测说明](https://developers.openai.com/blog/eval-skills)、[Antigravity Agent Skills 文档](https://antigravity.google/docs/skills/)、[GB/T 15834—2011《标点符号用法》](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=22EA6D162E4110E752259661E1A0D0A8) 及 [教育部第34号令](https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585120.html)。规范状态以公开官方来源和宿主当前版本为准。普通中文正式正文可以参考标点规范，直接引文、技术标识与角色有意停顿不得机械改造；学校要求独立完成的评审任务不代写，不伪造数据或引用。此处不替代学校具体规定。
+
+- 原版实际结构与检测身份边界检查通过；新增的静态验收明确暴露 8 处边界/维护缺口（四种便携载体缺独立完成/不代写的明确一致门禁，三种入口缺逐字引用/标点边界，缺可复验合成题集）。这是规则显式性缺口，不是旧版模型实际出现八个写作错误。
+- 仅补齐有证据的边界，在 README、主规则、免安装提示和学术场景引用中一致传达，保留原有作者语气、文体区分、最小编辑原则和三个独立演练的历史记录。不改作者案例，也不合并另一个独立学术技能。
+- 执行 `python -B tests/test_skill_contract.py`，7 项静态契约与合成示例规则校验全通过。8 个自造短案例的示范文本全部符合初级可机械检查的锚点，8 个故意写错的对照被拒；所有示范由维护者编写且不是独立模型生成，不是实际模型的成功率。评分只做有限的固定事实、引文、身份和承诺边界，具体写作质量仍需人工/独立演练。
+- 未联网运行第三方模型、未安装技能、未访问小说原稿或其他私有项目。宿主自动发现、未知模型在压力下遵守边界、检测器表现均未新增验证；此前三轮记录是历史实测而非本轮复跑。
+- Windows 可移植性复核：把隔离工作树文字文件转换成合法 CRLF 后，早期新增测试错误拒绝换行；修复检查器认可 LF 和 CRLF、仍拒绝 BOM/孤立 CR/非 UTF-8。原候选与模拟 CRLF 检出各7项全通过，不因宿主 Git autocrlf 配置误判技能。
